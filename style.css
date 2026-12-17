@@ -1,314 +1,446 @@
+/* ============================================
+   RESET & BASE VARIABLES
+   ============================================ */
 :root {
-    --bg-primary: #14080a;
-    --bg-secondary: #240c12;
-    --card-bg: rgba(28, 12, 16, 0.92);
-    --accent: #e11d48;
-    --accent-secondary: #f59e0b;
-    --glow: rgba(245, 158, 11, 0.45);
-    --text-main: #fff8f0;
-    --text-muted: #f3d5c8;
-    --border-color: rgba(245, 158, 11, 0.35);
+    --font-km: 'Kantumruy Pro', sans-serif;
+    --font-en: 'Poppins', sans-serif;
+    --font-festive: 'Mountains of Christmas', cursive;
+
+    /* Default Christmas Theme Variables */
+    --bg-gradient: radial-gradient(circle at top, #1f0a10 0%, #0b0e17 55%, #05070b 100%);
+    --accent-primary: #ff3b3b;
+    --accent-secondary: #ffd700;
+    --accent-glow: rgba(255, 59, 59, 0.45);
+    --card-bg: rgba(15, 20, 32, 0.85);
+    --card-border: rgba(255, 215, 0, 0.25);
+    --text-main: #f4f6fb;
+    --text-muted: #c6cede;
+    --btn-gradient: linear-gradient(135deg, #d62828 0%, #f77f00 100%);
 }
 
-/* New Year Theme Override */
+/* Optional New Year Theme (toggled via JS on <body>) */
 body.theme-newyear {
-    --bg-primary: #070b19;
-    --bg-secondary: #101936;
-    --card-bg: rgba(13, 20, 44, 0.92);
-    --accent: #eab308;
-    --accent-secondary: #38bdf8;
-    --glow: rgba(234, 179, 8, 0.45);
-    --text-main: #f8fafc;
-    --text-muted: #cbd5e1;
-    --border-color: rgba(234, 179, 8, 0.35);
+    --bg-gradient: radial-gradient(circle at top, #0a1b3d 0%, #070b1a 55%, #03050a 100%);
+    --accent-primary: #00e5ff;
+    --accent-secondary: #ffd700;
+    --accent-glow: rgba(0, 229, 255, 0.45);
+    --card-bg: rgba(10, 18, 38, 0.88);
+    --card-border: rgba(0, 229, 255, 0.3);
+    --btn-gradient: linear-gradient(135deg, #0077b6 0%, #00e5ff 100%);
 }
 
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
-body {
-    font-family: 'Poppins', 'Kantumruy Pro', sans-serif;
-    background: radial-gradient(circle at top, var(--bg-secondary), var(--bg-primary) 75%);
-    color: var(--text-main);
-    min-height: 100vh;
-    position: relative;
-    overflow-x: hidden;
-    transition: background 0.4s ease, color 0.3s ease;
+html {
+    scroll-behavior: smooth;
 }
 
+body {
+    min-height: 100vh;
+    font-family: var(--font-en), var(--font-km);
+    color: var(--text-main);
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    line-height: 1.65;
+    position: relative;
+    overflow-x: hidden;
+    padding-bottom: 60px;
+}
+
+/* Subtle overlay texture / glow */
 .background-overlay {
     position: fixed;
     inset: 0;
-    background-image: radial-gradient(var(--glow) 1px, transparent 1px);
-    background-size: 32px 32px;
-    opacity: 0.22;
     pointer-events: none;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(255, 215, 0, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 75%, var(--accent-glow), transparent 45%);
+    opacity: 0.4;
     z-index: 0;
 }
 
-.hero-fullscreen {
+/* ============================================
+   TOP-CENTERED HERO IMAGE
+   ============================================ */
+.hero-top-center {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
-    margin: 24px auto 12px;
-    padding: 0 16px;
+    padding: 24px 16px 8px;
+}
+
+.hero-top-center figure {
+    margin: 0 auto;
+    max-width: 820px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
 }
 
 .img-full-cover {
-    max-width: 800px;
-    width: 90%;
-    height: auto;
-    border-radius: 14px;
-    box-shadow: 0 0 24px var(--glow);
     display: block;
     margin: 0 auto;
-    border: 2px solid var(--border-color);
+    max-width: 100%;
+    width: auto;
+    max-height: 460px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 14px;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 24px rgba(255, 102, 0, 0.35);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
+.img-full-cover:hover {
+    transform: scale(1.015);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), 0 0 30px var(--accent-glow);
+}
+
+/* ============================================
+   MAIN CONTAINER
+   ============================================ */
 .container {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     max-width: 860px;
-    margin: 0 auto 60px;
-    padding: 0 20px;
+    width: 92%;
+    margin: 16px auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
 }
 
-/* Switcher Tabs */
+/* ============================================
+   EVENT DATE SWITCHER TABS
+   ============================================ */
 .event-switcher {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 24px;
+    width: 100%;
 }
 
 .tab-btn {
-    background: rgba(255, 255, 255, 0.08);
-    color: var(--text-main);
-    border: 1px solid var(--border-color);
-    padding: 10px 20px;
-    border-radius: 999px;
-    font-family: 'Poppins', 'Kantumruy Pro', sans-serif;
+    font-family: var(--font-km), var(--font-en);
+    font-size: 0.98rem;
     font-weight: 600;
-    font-size: 0.95rem;
+    padding: 12px 22px;
+    border-radius: 999px;
+    border: 1px solid var(--card-border);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-muted);
     cursor: pointer;
+    backdrop-filter: blur(8px);
     transition: all 0.25s ease;
 }
 
 .tab-btn:hover {
+    color: #fff;
+    border-color: var(--accent-secondary);
     transform: translateY(-2px);
-    background: rgba(255, 255, 255, 0.14);
 }
 
 .tab-btn.active {
-    background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
-    color: #111;
+    background: var(--btn-gradient);
+    color: #fff;
     border-color: transparent;
-    box-shadow: 0 0 18px var(--glow);
+    box-shadow: 0 6px 20px var(--accent-glow);
 }
 
-/* Banner Header */
+/* ============================================
+   BANNER HEADER
+   ============================================ */
 .banner-header {
     text-align: center;
-    margin-bottom: 28px;
+    padding: 6px 12px;
 }
 
 .badge {
     display: inline-block;
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid var(--border-color);
-    color: var(--accent-secondary);
-    padding: 6px 16px;
+    padding: 6px 18px;
     border-radius: 999px;
+    background: rgba(255, 215, 0, 0.14);
+    border: 1px solid var(--accent-secondary);
+    color: var(--accent-secondary);
     font-weight: 700;
     font-size: 0.85rem;
-    letter-spacing: 0.06em;
+    letter-spacing: 1px;
     margin-bottom: 12px;
+    text-transform: uppercase;
 }
 
-.banner-header h1 {
-    font-family: 'Mountains of Christmas', 'Poppins', sans-serif;
-    font-size: clamp(2.4rem, 6vw, 4rem);
+#headline-en {
+    font-family: var(--font-festive), var(--font-en);
+    font-size: clamp(2.4rem, 6vw, 3.8rem);
+    letter-spacing: 1.5px;
     line-height: 1.1;
-    color: var(--accent-secondary);
-    text-shadow: 0 0 20px var(--glow);
+    color: #fff;
+    text-shadow: 0 0 18px var(--accent-glow);
     margin-bottom: 8px;
 }
 
-.banner-header h2 {
-    font-family: 'Kantumruy Pro', sans-serif;
-    font-size: clamp(1.3rem, 3.5vw, 2rem);
-    color: var(--text-main);
+#headline-km {
+    font-family: var(--font-km);
+    font-size: clamp(1.3rem, 3.5vw, 1.85rem);
     font-weight: 700;
+    color: var(--accent-secondary);
 }
 
-/* Main Card */
+/* ============================================
+   MAIN ANNOUNCEMENT CARD
+   ============================================ */
 .card {
+    width: 100%;
     background: var(--card-bg);
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--card-border);
     border-radius: 20px;
     padding: 32px 28px;
-    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
-    backdrop-filter: blur(8px);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
 }
 
+/* Partner Logos Row */
 .partners-logo {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
     gap: 14px;
-    flex-wrap: wrap;
     margin-bottom: 28px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .brand {
     font-weight: 700;
-    font-size: 1rem;
-    letter-spacing: 0.05em;
-    padding: 8px 16px;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.07);
+    font-size: 1.1rem;
+    letter-spacing: 1.2px;
+    padding: 6px 14px;
+    border-radius: 8px;
 }
 
 .brand.legend {
-    color: #fbbf24;
+    background: rgba(255, 102, 0, 0.15);
+    color: #ff9f43;
+    border: 1px solid rgba(255, 159, 67, 0.4);
 }
 
 .brand.bank {
-    color: #38bdf8;
+    background: rgba(0, 229, 255, 0.12);
+    color: #00e5ff;
+    border: 1px solid rgba(0, 229, 255, 0.35);
 }
 
-.x {
-    font-weight: 700;
+.partners-logo .x {
+    font-size: 1.2rem;
     color: var(--accent-secondary);
+    font-weight: 700;
+}
+
+/* Content Blocks */
+.content-block {
+    margin-bottom: 22px;
+}
+
+.content-block.khmer {
+    font-family: var(--font-km);
+}
+
+.content-block.english {
+    font-family: var(--font-en);
 }
 
 .content-block h3 {
-    font-size: 1.25rem;
-    margin-bottom: 12px;
+    font-size: 1.22rem;
     color: var(--accent-secondary);
+    margin-bottom: 10px;
 }
 
 .content-block p {
-    line-height: 1.8;
-    color: var(--text-muted);
+    color: var(--text-main);
     margin-bottom: 12px;
     font-size: 1rem;
 }
 
-.content-block.khmer p,
-.content-block.khmer h3 {
-    font-family: 'Kantumruy Pro', sans-serif;
+.content-block strong {
+    color: #fff;
+    font-weight: 700;
 }
 
 .highlight-text {
-    background: rgba(255, 255, 255, 0.06);
-    border-left: 4px solid var(--accent-secondary);
+    background: rgba(255, 255, 255, 0.05);
+    border-left: 4px solid var(--accent-primary);
     padding: 12px 16px;
     border-radius: 0 10px 10px 0;
-    color: var(--text-main) !important;
+    color: #f9fafb;
 }
 
 .divider {
-    border: none;
-    border-top: 1px dashed rgba(255, 255, 255, 0.18);
+    border: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--card-border), transparent);
     margin: 24px 0;
 }
 
-/* Event Info Grid */
+/* ============================================
+   EVENT INFO GRID
+   ============================================ */
 .event-info {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 16px;
     margin: 26px 0;
 }
 
 .info-item {
     display: flex;
-    align-items: center;
-    gap: 14px;
-    background: rgba(255, 255, 255, 0.06);
-    padding: 14px 16px;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
     border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .info-item .icon {
-    font-size: 1.6rem;
+    font-size: 1.5rem;
+    line-height: 1;
 }
 
 .info-item strong {
     display: block;
     font-size: 0.9rem;
     color: var(--accent-secondary);
-    margin-bottom: 2px;
+    margin-bottom: 4px;
+    font-family: var(--font-en), var(--font-km);
 }
 
 .info-item p {
+    font-family: var(--font-km), var(--font-en);
     font-size: 0.95rem;
     color: var(--text-main);
-    font-family: 'Kantumruy Pro', 'Poppins', sans-serif;
+    margin: 0;
 }
 
-/* CTA Button */
+/* ============================================
+   CTA BUTTON & STATUS MESSAGE
+   ============================================ */
 #cta-button {
     width: 100%;
     padding: 16px 24px;
+    font-family: var(--font-en);
     font-size: 1.05rem;
     font-weight: 700;
-    letter-spacing: 0.04em;
-    color: #111;
-    background: linear-gradient(135deg, var(--accent-secondary), var(--accent));
+    letter-spacing: 0.8px;
+    color: #fff;
+    background: var(--btn-gradient);
     border: none;
-    border-radius: 14px;
+    border-radius: 12px;
     cursor: pointer;
-    box-shadow: 0 8px 24px var(--glow);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    font-family: 'Poppins', 'Kantumruy Pro', sans-serif;
+    box-shadow: 0 8px 24px var(--accent-glow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
 }
 
 #cta-button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 28px var(--glow);
+    box-shadow: 0 12px 30px var(--accent-glow);
+    filter: brightness(1.08);
+}
+
+#cta-button:active {
+    transform: translateY(0);
 }
 
 .status-message {
     margin-top: 14px;
     text-align: center;
-    font-family: 'Kantumruy Pro', 'Poppins', sans-serif;
+    font-family: var(--font-km), var(--font-en);
+    font-size: 0.98rem;
     font-weight: 600;
     color: var(--accent-secondary);
     min-height: 24px;
 }
 
-/* Floating Decorations */
+/* ============================================
+   FLOATING HOLIDAY DECORATIONS
+   ============================================ */
 .holiday-decorations {
     position: fixed;
     inset: 0;
     pointer-events: none;
-    z-index: 0;
+    z-index: 1;
+    overflow: hidden;
 }
 
 .deco {
-    position: absolute;
+    position: fixed;
     font-size: 2rem;
-    opacity: 0.45;
+    opacity: 0.35;
     animation: floatSlow 6s ease-in-out infinite;
 }
 
-.deco-1 { top: 14%; left: 6%; animation-delay: 0s; }
-.deco-2 { top: 45%; right: 6%; animation-delay: 2s; }
-.deco-3 { bottom: 12%; left: 10%; animation-delay: 4s; }
+.deco-1 {
+    top: 18%;
+    left: 4%;
+    animation-delay: 0s;
+}
+
+.deco-2 {
+    top: 52%;
+    right: 4%;
+    animation-delay: 2s;
+}
+
+.deco-3 {
+    bottom: 12%;
+    left: 6%;
+    animation-delay: 4s;
+}
 
 @keyframes floatSlow {
-    0%, 100% { transform: translateY(0px) rotate(0deg); }
-    50% { transform: translateY(-14px) rotate(6deg); }
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-14px) rotate(8deg);
+    }
+}
+
+/* ============================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================ */
+@media (max-width: 600px) {
+    .hero-top-center {
+        padding: 16px 12px 4px;
+    }
+
+    .img-full-cover {
+        max-height: 300px;
+    }
+
+    .card {
+        padding: 22px 18px;
+        border-radius: 16px;
+    }
+
+    .tab-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .deco {
+        font-size: 1.4rem;
+        opacity: 0.22;
+    }
 }
