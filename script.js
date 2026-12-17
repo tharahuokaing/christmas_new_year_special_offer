@@ -38,7 +38,6 @@ const eventsData = {
     }
 };
 
-// Track currently selected event
 let currentEvent = 'christmas';
 
 // ============================================
@@ -54,7 +53,7 @@ function switchEvent(eventKey) {
     document.body.classList.remove('theme-christmas', 'theme-newyear');
     document.body.classList.add(data.bodyClass);
 
-    // Update active tab button styling
+    // Update active tab button state
     document.querySelectorAll('.tab-btn').forEach((btn) => {
         const isActive = btn.getAttribute('data-event') === eventKey;
         btn.classList.toggle('active', isActive);
@@ -80,12 +79,10 @@ function switchEvent(eventKey) {
     document.getElementById('event-date').textContent = data.eventDate;
     document.getElementById('event-location').textContent = data.eventLocation;
 
-    // Update CTA button & clear previous status message
+    // Reset CTA button & status message
     const ctaBtn = document.getElementById('cta-button');
     ctaBtn.textContent = data.ctaText;
-    ctaBtn.disabled = false;
     ctaBtn.style.opacity = '1';
-
     document.getElementById('status-message').textContent = '';
 
     // Update floating decorations
