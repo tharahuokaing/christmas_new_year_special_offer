@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas & New Year Special Offer - Legend Cinema & Huokaing Thara Bank</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for Khmer & English -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&family=Mountains+of+Christmas:wght@700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="bank_holiday_2026.jpg">
+</head>
+<body class="theme-christmas">
+
+    <div class="background-overlay"></div>
+
+    <!-- Image centered at the top in the middle -->
+    <section class="hero-fullscreen">
+        <img id="hero-image" src="bank_christmas_2026.jpg" alt="Legend Cinema & Huokaing Thara Bank Holiday Promotion" class="img-full-cover">
+    </section>
+
+    <main class="container">
+        <!-- Event Date Switcher: Christmas (25 Dec 2026) vs New Year (31 Dec 2026) -->
+        <div class="event-switcher" role="tablist" aria-label="Holiday Event Selector">
+            <button type="button" class="tab-btn active" data-event="christmas" onclick="switchEvent('christmas')">
+                🎄 Christmas • ២៥ ធ្នូ ២០២៦
+            </button>
+            <button type="button" class="tab-btn" data-event="newyear" onclick="switchEvent('newyear')">
+                🎆 Happy New Year • ៣១ ធ្នូ ២០២៦
+            </button>
+        </div>
+
+        <!-- Header Banner -->
+        <header class="banner-header">
+            <span id="event-badge" class="badge">🎄 CHRISTMAS DAY SPECIAL 🎅</span>
+            <h1 id="headline-en">50% OFF TICKETS</h1>
+            <h2 id="headline-km">ការបញ្ចុះតម្លៃ ៥០% លើសំបុត្រកុន</h2>
+        </header>
+
+        <!-- Main Announcement Box -->
+        <section class="card">
+            <div class="partners-logo">
+                <span class="brand legend">LEGEND CINEMA</span>
+                <span class="x">✕</span>
+                <span class="brand bank">HUOKAING THARA BANK</span>
+            </div>
+
+            <!-- Khmer Section -->
+            <article class="content-block khmer">
+                <h3 id="km-title">📢 សេចក្តីប្រកាសព័ត៌មានពិសេសបុណ្យណូអែល!</h3>
+                <p id="km-body">
+                    នៅថ្ងៃទី <strong>២៥ ខែធ្នូ ឆ្នាំ២០២៦</strong> ខាងមុខនេះ! ទទួលបានការបញ្ចុះតម្លៃពិសេស <strong>៥០%</strong> លើគ្រប់សំបុត្រកុនទាំងអស់នៅ <strong>Legend Cinema</strong> សម្រាប់អតិថិជនទាំងអស់ ក្រោមកិច្ចសហការជាមួយ <strong>ធនាគារ ហួកាំង ថារ៉ា</strong> ក្នុងឱកាសបុណ្យគ្រីស្មាស (Christmas Day)!
+                </p>
+                <p id="km-highlight" class="highlight-text">
+                    🎁 កុំភ្លេចចូលរួមទាំងអស់គ្នា និងស្លៀកពាក់បែបរដូវរងា/បុណ្យណូអែលដ៏ស្រស់ស្អាត! ពួកយើងមានទីតាំងកម្សាន្តដ៏រីករាយ និងភ្លឺចិញ្ចាចនៅ <strong>ខាងមុខព្រះបរមរាជវាំង</strong>!
+                </p>
+            </article>
+
+            <hr class="divider">
+
+            <!-- English Section -->
+            <article class="content-block english">
+                <h3 id="en-title">📢 Special Christmas Day Announcement!</h3>
+                <p id="en-body">
+                    On <strong>December 25, 2026</strong>! Get an exclusive <strong>50% DISCOUNT</strong> on all movie tickets at <strong>Legend Cinema</strong> for all customers, in collaboration with <strong>Huokaing Thara Bank</strong> for the Christmas Day celebration!
+                </p>
+                <p id="en-highlight" class="highlight-text">
+                    🎄 Don't forget to join us and wear festive holiday outfits! We will have a joyful, brightly lit event space setup in front of the <strong>Royal Palace, Kingdom of Cambodia</strong>!
+                </p>
+            </article>
+
+            <!-- Event Details -->
+            <div class="event-info">
+                <div class="info-item">
+                    <span class="icon">📅</span>
+                    <div>
+                        <strong>Date / កាលបរិច្ឆេទ</strong>
+                        <p id="event-date">25 December 2026 / ២៥ ធ្នូ ២០២៦</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <span class="icon">📍</span>
+                    <div>
+                        <strong>Location / ទីតាំង</strong>
+                        <p id="event-location">In front of Royal Palace / មុខព្រះបរមរាជវាំង</p>
+                    </div>
+                </div>
+            </div>
+
+            <button id="cta-button" type="button" onclick="handleJoin()">JOIN THE CHRISTMAS EVENT NOW</button>
+            <p id="status-message" class="status-message" aria-live="polite"></p>
+        </section>
+
+        <!-- Festive Decorations -->
+        <div class="holiday-decorations" aria-hidden="true">
+            <span id="deco-1" class="deco deco-1">❄️</span>
+            <span id="deco-2" class="deco deco-2">🎄</span>
+            <span id="deco-3" class="deco deco-3">🎁</span>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="ultra_secure_mode.js"></script>
+    <script src="music.js"></script>
+</body>
+</html>
